@@ -1,3 +1,3 @@
-import {main} from './src'
+import { createHashedFootprint } from './src'
 
-main()
+console.log(createHashedFootprint())
