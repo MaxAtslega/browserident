@@ -1,4 +1,4 @@
-import Bash64 from './Bash64'
+import Base64 from './Base64'
 
 /**
  * This function gathers various details about the user's browser and system
@@ -49,8 +49,8 @@ function parseUserAgent () {
  *
  * @returns {string} The hashed footprint.
  */
-export function createBash64Footprint () {
+export function createBase64Footprint () {
   const browserDetails = getBrowserDetails()
 
-  return Bash64.encode(browserDetails).toString()
+  return Base64.encode(browserDetails).toString()
 }
