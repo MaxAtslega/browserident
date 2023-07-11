@@ -1,3 +1,3 @@
-import BrowserIdentifierTokenHandler from './src/TokenHandler'
+import BrowserIdentifierTokenHandler from './src/'
 
 console.log(BrowserIdentifierTokenHandler.getToken())
