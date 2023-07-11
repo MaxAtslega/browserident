@@ -1,3 +1,3 @@
-import { createBase64Footprint } from './src'
+import BrowserIdentifierTokenHandler from './src/TokenHandler'
 
-console.log(createBase64Footprint())
+console.log(BrowserIdentifierTokenHandler.getToken())
