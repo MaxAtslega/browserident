@@ -19,71 +19,71 @@ class BrowserIdentifierTokenHandler {
 
   /**
    * Retrieves approval data from the backend.
-   * @param {object} endpoint - The endpoint configuration.
-   * @param {string} endpoint.url - The URL to fetch the data from.
-   * @param {object} [endpoint.headers] - Additional headers for the request.
-   * @param {object} [endpoint.body] - The request body.
+   * @param {object} options - The options configuration.
+   * @param {string} options.url - The URL to fetch the data from.
+   * @param {object} [options.headers] - Additional headers for the request.
+   * @param {object} [options.body] - The request body.
    * @returns The approval data response from the backend.
    * @static
    * @async
    */
-  static async getApprovalData (endpoint = { url: 'https://backend/browserData', headers: {}, body: {} }) {
-    let response = null
+  static async getApprovalData (options = { url: 'https://backend/browserData', headers: {}, body: {} }) {
+    let result = null
 
-    await fetch(endpoint.url, {
+    await fetch(options.url, {
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
-        ...endpoint.headers
+        ...options.headers
       },
       method: 'GET',
-      body: JSON.stringify({ ...endpoint.body })
+      body: JSON.stringify({ ...options.body })
     })
       .then(response => response.json())
-      .then(data => { response = data })
+      .then(data => { result = data })
       .catch((error) => {
         console.error(error)
       })
 
-    if ('hash' in response && 'expires' in response && typeof response.expires === 'number') {
-      this._scStorage.write(this._TOKEN_NAME, response.hash, { expires: response.expires })
+    if ('hash' in result && 'expires' in result && typeof result.expires === 'number') {
+      this._scStorage.write(this._TOKEN_NAME, result.hash, { expires: result.expires })
 
-      return response
+      return result
     }
 
-    return response
+    throw new Error()
   }
 
   /**
    * Sends approval data to the backend.
-   * @param {object} endpoint - The endpoint configuration.
-   * @param {string} endpoint.url - The URL to send the data to.
-   * @param {object} [endpoint.headers] - Additional headers for the request.
-   * @param {object} [endpoint.body] - The request body.
+   * @param {object} options - The options configuration.
+   * @param {string} options.url - The URL to send the data to.
+   * @param {object} [options.headers] - Additional headers for the request.
+   * @param {object} [options.body] - The request body.
    * @returns The response from the backend.
    * @static
    * @async
    */
-  static async setApprovalData (endpoint = { url: 'https://backend/browserData', headers: {}, body: {} }) {
+  static async setApprovalData (options = { url: 'https://backend/browserData', headers: {}, body: {} }) {
     const browserDetails = getBrowserDetails()
-    let response = null
+    let result = null
 
-    await fetch(endpoint.url, {
+    await fetch(options.url, {
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
-        ...endpoint.headers
+        ...options.headers
       },
       method: 'POST',
-      body: JSON.stringify({ ...browserDetails, ...endpoint.body })
+      body: JSON.stringify({ ...browserDetails, ...options.body })
     })
-      .then(response => response.json())
-      .then(data => { response = data })
+      .then(res => res.json())
+      .then(data => { result = data })
       .catch((error) => {
         console.error(error)
       })
 
-    return response
+    return result
   }
 
   /**
