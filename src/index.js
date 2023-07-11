@@ -1,4 +1,4 @@
-import sha256 from 'crypto-js/sha256'
+import Bash64 from './Bash64'
 
 /**
  * This function gathers various details about the user's browser and system
@@ -33,8 +33,8 @@ function getBrowserDetails () {
  * @returns {string} The parsed user agent string, or the entire string if it doesn't match the expected format.
  */
 function parseUserAgent () {
-  // Use <product>/<product-version> (<system-information>)
   const userAgent = navigator.userAgent
+  // Match <product>/<product-version> (<system-information>)
   const match = userAgent.match(/^(.*?)\/(.*?)\s\((.*?)\)/)
 
   if (match) {
@@ -49,8 +49,8 @@ function parseUserAgent () {
  *
  * @returns {string} The hashed footprint.
  */
-export function createHashedFootprint () {
+export function createBash64Footprint () {
   const browserDetails = getBrowserDetails()
 
-  return sha256(browserDetails).toString()
+  return Bash64.encode(browserDetails).toString()
 }

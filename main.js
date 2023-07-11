@@ -1,3 +1,3 @@
-import { createHashedFootprint } from './src'
+import { createBash64Footprint } from './src'
 
-console.log(createHashedFootprint())
+console.log(createBash64Footprint())

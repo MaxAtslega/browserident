@@ -1,5 +1,7 @@
 # Browser Identifier
-This JavaScript module provides functionality for generating hashed footprint, based on various details such as the user agent, platform, language, hardware concurrency, maximum touch points, screen height and width, and device pixel ratio.
+This JavaScript module provides functionality for generating bash64 footprint, based on various details such as the user agent, platform, language, hardware concurrency, maximum touch points, screen height and width, and device pixel ratio.
+
+Example: `Mozilla/5.0-(X11; Linux x86_64; rv:109.0)-Linux x86_64-en-US-8-0-1200-1920-1`
 
 ## Functions
 
@@ -12,22 +14,15 @@ This module exposes the following functions:
 First, import the `createHashedFootprint` function from the module:
 
 ```javascript
-import { createHashedFootprint } from './path/to/module';
+import { createBash64Footprint } from './path/to/module';
 ```
 
-Then, you can generate a hashed footprint like so:
+Then, you can generate a bash64 footprint like so:
 
 ```javascript
-const footprint = createHashedFootprint();
+const footprint = createBash64Footprint();
 console.log(footprint);
 ```
 
-This will print the hashed footprint to the console.
+This will print the bash64 footprint to the console.
 
-## Dependencies
-
-This module depends on the `crypto-js` library for the SHA-256 hashing function. You can install it via yarn using the following command:
-
-```bash
-yarn add crypto-js
-```
