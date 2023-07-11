@@ -24,5 +24,5 @@ const footprint = createBase64Footprint();
 console.log(footprint);
 ```
 
-This will print the bash64 footprint to the console.
+This will print the base64 footprint to the console.
 
